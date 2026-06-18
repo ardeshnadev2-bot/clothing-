@@ -1,26 +1,58 @@
 @import "tailwindcss";
 
+@theme {
+  --color-maroon-50: #fdf2f4;
+  --color-maroon-100: #fbe6e9;
+  --color-maroon-500: #58111A;
+  --color-maroon-600: #4a0e16;
+  --color-maroon-700: #3c0b11;
+  --color-maroon-900: #1d0306;
+
+  --color-gold-50: #fefcf2;
+  --color-gold-100: #fdf7df;
+  --color-gold-500: #D4AF37;
+  --color-gold-600: #c5a12e;
+  --color-gold-700: #a78824;
+  
+  --color-beige-50: #fdfbf7;
+  --color-beige-100: #fbf8f0;
+  --color-beige-200: #f5efeb;
+
+  --font-serif: var(--font-serif);
+  --font-sans: var(--font-sans);
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --background: #fdfbf7;
+  --foreground: #1c1c1c;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Custom premium styling helpers */
+.glassmorphism {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(245, 239, 235, 0.5);
+}
+
+.gold-gradient {
+  background: linear-gradient(135deg, #fdf7df 0%, #D4AF37 50%, #a78824 100%);
+}
+
+.luxury-text-shimmer {
+  background: linear-gradient(to right, #58111A 20%, #D4AF37 50%, #58111A 80%);
+  background-size: 200% auto;
+  color: transparent;
+  background-clip: text;
+  animation: shine 4s linear infinite;
+}
+
+@keyframes shine {
+  to {
+    background-position: 200% center;
+  }
 }
